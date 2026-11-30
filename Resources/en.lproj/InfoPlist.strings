@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "mSNAP";
+"CFBundleName" = "mSNAP";
+"NSPhotoLibraryUsageDescription" = "mSNAP accesses your Photos library to open videos and extract Ultra HD still images.";

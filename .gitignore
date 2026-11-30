@@ -1,0 +1,11 @@
+.build/
+build/
+dist/
+*.app/
+.DS_Store
+Icon?
+Resources/models/*.mlmodelc/
+maquettes/
+# notes de session
+CLAUDE.md
+PASSATION_*.md

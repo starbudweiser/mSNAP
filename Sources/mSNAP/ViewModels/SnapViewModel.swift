@@ -42,7 +42,6 @@ final class SnapViewModel {
     // Options d'export
     var exportFormat: ImageExportFormat = .png
     var jpegQuality: Double = 0.95
-    var keepNativeResolution: Bool = true
     var copyToClipboard: Bool = false
 
     // Amélioration Ultra HD (CoreML + restauration photo)

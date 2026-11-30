@@ -80,11 +80,6 @@ struct InspectorView: View {
                     .opacity(vm.exportFormat.supportsQuality ? 1 : 0.45)
                     .disabled(!vm.exportFormat.supportsQuality)
 
-                Toggle(isOn: $vm.keepNativeResolution) {
-                    labelText(l10n.t("native.res"))
-                }
-                .toggleStyle(FlatMatSwitchStyle())
-
                 Toggle(isOn: $vm.copyToClipboard) {
                     labelText(l10n.t("copy.clipboard"))
                 }

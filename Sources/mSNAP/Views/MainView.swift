@@ -204,7 +204,7 @@ struct MainView: View {
         }
         .padding(.trailing, 14)
         .frame(height: 48)
-        .background(SandFlatTheme.windowBackground)
+        .background(SandFlatTheme.chrome)
     }
 
     private func layoutPill(_ mode: WorkspaceLayout, icon: String, title: String) -> some View {

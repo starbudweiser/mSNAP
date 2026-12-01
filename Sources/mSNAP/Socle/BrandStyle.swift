@@ -3,7 +3,7 @@ import AppKit
 
 /// Couleur de la lettre minuscule du nom : le terracotta du logo de mSNAP.
 enum BrandStyle {
-    static var color: NSColor { SandFlatTheme.accentNS }
+    static var color: NSColor { SandFlatTheme.brandNS }
 
     /// Texte dont la lettre minuscule de chaque occurrence du nom est colorée ; le reste garde ses attributs.
     @MainActor

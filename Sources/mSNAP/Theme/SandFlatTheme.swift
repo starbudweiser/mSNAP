@@ -23,6 +23,8 @@ enum SandFlatTheme {
     static let bgNS             = dynNS(0xECE3D0, 0x131316)
     static let windowBackground = Color(nsColor: bgNS)
     static let sidebarSurface   = dyn(0xF7F1E3, 0x1C1C20)
+    /// Barre du haut : surface claire du sable ; le sombre garde le fond.
+    static let chrome           = dyn(0xF7F1E3, 0x131316)
     static let panelSurface     = dyn(0xF7F1E3, 0x232327)
     static let subSurface       = dyn(0xE1D6BD, 0x2C2C31)
     static let inputSurface     = dyn(0xE1D6BD, 0x1A1A1E)
@@ -37,26 +39,30 @@ enum SandFlatTheme {
     static let textSecondary    = dyn(0x5C533D, 0x98989F)
     static let textMuted        = dyn(0x6E644D, 0x6C6C73)
 
-    static let accentNS         = dynNS(0xD9622B, 0xF08A52)
+    /// Lettre « m » du nom : couleur de la marque.
+    static let brandNS          = dynNS(0xD9622B, 0xF08A52)
+    static let brand            = Color(nsColor: brandNS)
+    /// Accent : bleu Socle sur le sable (règle « Clair sable »), inchangé en sombre.
+    static let accentNS         = dynNS(0x0369A1, 0xF08A52)
     static let accent           = Color(nsColor: accentNS)
-    static let accentAction     = dyn(0x2B2619, 0x0A84FF)
-    static let onAccentAction   = dyn(0xF7F1E3, 0xFFFFFF)
-    static let accentSoft       = dyn(0xFBE7DC, 0x33261E)
+    static let accentAction     = dyn(0x0369A1, 0x0A84FF)
+    static let onAccentAction   = dyn(0xFFFFFF, 0xFFFFFF)
+    static let accentSoft       = dyn(0xE1D6BD, 0x33261E)
 
     // Carte Ultra HD pastel sans contour avec fort contraste
-    static let uhdSurface       = dyn(0xF7E4D8, 0x2D2421)
-    static let uhdTitle         = dyn(0x8A3512, 0xF5AC82)
-    static let uhdLabel         = dyn(0x5C3828, 0xDBC4B8)
-    static let uhdValue         = dyn(0x26160E, 0xFFFFFF)
-    static let uhdPillBg        = dyn(0xEDD2C2, 0x3E302B)
-    static let uhdPillFg        = dyn(0x3D2215, 0xF2E4DC)
-    static let uhdAccent        = dyn(0xC95929, 0xF08A52)
+    static let uhdSurface       = dyn(0xEFE7D3, 0x2D2421)
+    static let uhdTitle         = dyn(0x035A87, 0xF5AC82)
+    static let uhdLabel         = dyn(0x5C533D, 0xDBC4B8)
+    static let uhdValue         = dyn(0x2B2619, 0xFFFFFF)
+    static let uhdPillBg        = dyn(0xE1D6BD, 0x3E302B)
+    static let uhdPillFg        = dyn(0x2B2619, 0xF2E4DC)
+    static let uhdAccent        = dyn(0x0369A1, 0xF08A52)
     static let uhdOnAccent      = dyn(0xFFFFFF, 0x1B110B)
-    static let uhdToggleOff     = dyn(0xE7C6B3, 0x42332E)
+    static let uhdToggleOff     = dyn(0xD3C5A4, 0x42332E)
 
-    static let success          = dyn(0x3F8F5A, 0x30D158)
-    static let warning          = dyn(0xB7791F, 0xFF9F0A)
-    static let danger           = dyn(0xB5473E, 0xFF453A)
+    static let success          = dyn(0x276038, 0x30D158)
+    static let warning          = dyn(0x764B06, 0xFF9F0A)
+    static let danger           = dyn(0x9E2C1B, 0xFF453A)
 
     static let cornerRadius: CGFloat = 8
 }
@@ -79,7 +85,7 @@ struct BrandWordmark: View {
     var size: CGFloat = 15
 
     var body: some View {
-        (Text("m").foregroundStyle(SandFlatTheme.accent) + Text("SNAP").foregroundStyle(SandFlatTheme.textPrimary))
+        (Text("m").foregroundStyle(SandFlatTheme.brand) + Text("SNAP").foregroundStyle(SandFlatTheme.textPrimary))
             .font(.system(size: size, weight: .bold))
     }
 }

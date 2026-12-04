@@ -13,7 +13,7 @@ swift test
 NO_INSTALL=1 ./build_app.sh
 rm -rf "$DIST"
 # Droits du runtime renforcé : accès à la photothèque Photos.
-DIST="$DIST" APP_ENTITLEMENTS="$PWD/Resources/mSNAP.entitlements" /Volumes/SKYRIM/TOOLS/MAC/_tools/notarize_app.sh mSNAP.app
+DIST="$DIST" APP_ENTITLEMENTS="$PWD/Resources/mSNAP.entitlements" "/Volumes/OWC 6To/TAF/DEV/_TOOLS/notarize_app.sh" mSNAP.app
 ZIP="$DIST/mSNAP-$VERSION.zip"
 mv "$DIST/mSNAP.zip" "$ZIP"
 

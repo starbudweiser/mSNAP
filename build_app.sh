@@ -43,7 +43,7 @@ if [ -n "${DEV:-}" ]; then
   done
 fi
 
-SIGN="/Volumes/SKYRIM/TOOLS/MAC/_tools/sign_app.sh"
+SIGN="/Volumes/OWC 6To/TAF/DEV/_TOOLS/sign_app.sh"
 if [ -x "$SIGN" ]; then
   "$SIGN" "$APP"
 else

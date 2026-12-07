@@ -24,8 +24,19 @@ final class UltraHDEnhancer: @unchecked Sendable {
     private let tileIn = 256
     private let overlap = 16
 
+    /// Présence des modèles, sans les charger : l'interface pose la question à chaque affichage, et charger un modèle
+    /// CoreML (compilation pour le Neural Engine) coûte de la mémoire et du temps tant qu'aucune amélioration n'est lancée.
     var isCoreMLAvailable: Bool {
-        loadModel(named: "NomosSPAN2x") != nil || loadModel(named: "NomosPhoto4x") != nil
+        ["NomosSPAN2x", "NomosPhoto4x"].contains { !Self.candidates(for: $0).isEmpty }
+    }
+
+    private static func candidates(for name: String) -> [URL] {
+        [
+            Bundle.main.url(forResource: name, withExtension: "mlmodelc"),
+            Bundle.main.url(forResource: name, withExtension: "mlmodelc", subdirectory: "models"),
+            URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
+                .appendingPathComponent("Resources/models/\(name).mlmodelc")
+        ].compactMap { $0 }.filter { FileManager.default.fileExists(atPath: $0.path) }
     }
 
     private func loadModel(named name: String) -> MLModel? {
@@ -40,14 +51,7 @@ final class UltraHDEnhancer: @unchecked Sendable {
             attempted4x = true
         }
 
-        let candidates: [URL?] = [
-            Bundle.main.url(forResource: name, withExtension: "mlmodelc"),
-            Bundle.main.url(forResource: name, withExtension: "mlmodelc", subdirectory: "models"),
-            URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
-                .appendingPathComponent("Resources/models/\(name).mlmodelc")
-        ]
-
-        for candidate in candidates.compactMap({ $0 }) where FileManager.default.fileExists(atPath: candidate.path) {
+        for candidate in Self.candidates(for: name) {
             let cfg = MLModelConfiguration()
             cfg.computeUnits = .all
             if let loaded = try? MLModel(contentsOf: candidate, configuration: cfg) {

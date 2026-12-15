@@ -29,7 +29,7 @@ ctx.fill(tile)
 
 // Coins de recadrage / capture (orange)
 ctx.setStrokeColor(orange)
-ctx.setLineWidth(54)
+ctx.setLineWidth(46)
 ctx.setLineCap(.round)
 ctx.setLineJoin(.round)
 
@@ -52,18 +52,13 @@ for pts in corners {
     ctx.strokePath()
 }
 
-// Cadre photogramme sable chaud
-let frameRect = CGRect(x: 344, y: 344, width: 336, height: 336)
-ctx.setFillColor(sand)
-ctx.addPath(CGPath(roundedRect: frameRect, cornerWidth: 44, cornerHeight: 44, transform: nil))
-ctx.fillPath()
-
-// Objectif photo central
-ctx.setFillColor(slate)
-ctx.fillEllipse(in: CGRect(x: 418, y: 418, width: 188, height: 188))
-
+// Cadre photogramme en contour et point central. Pas de grand aplat sombre : macOS assombrit les icônes à fort aplat sombre quand le style d'icônes « sombre » est choisi (mesuré : plus grand bloc sombre ≤ 5,4 % de la tuile pour rester ambre).
+ctx.setStrokeColor(sand)
+ctx.setLineWidth(34)
+ctx.addPath(CGPath(roundedRect: CGRect(x: 372, y: 372, width: 280, height: 280), cornerWidth: 44, cornerHeight: 44, transform: nil))
+ctx.strokePath()
 ctx.setFillColor(orange)
-ctx.fillEllipse(in: CGRect(x: 468, y: 468, width: 88, height: 88))
+ctx.fillEllipse(in: CGRect(x: 462, y: 462, width: 100, height: 100))
 ctx.restoreGState()
 
 let rep = NSBitmapImageRep(cgImage: ctx.makeImage()!)

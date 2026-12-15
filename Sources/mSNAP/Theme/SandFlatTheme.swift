@@ -42,11 +42,11 @@ enum SandFlatTheme {
     /// Lettre « m » du nom : couleur de la marque.
     static let brandNS          = dynNS(0xD9622B, 0xF08A52)
     static let brand            = Color(nsColor: brandNS)
-    /// Accent : bleu Socle sur le sable (règle « Clair sable »), inchangé en sombre.
-    static let accentNS         = dynNS(0x0369A1, 0xF08A52)
+    /// Accent commun à mTRIM, mSOUND, mSLICE et mSNAP : l'ambre du fond des icônes. Sombre : #E8A257 (8,6:1 sur le fond, libellé encre 8,4:1) ; clair : #8A5316 (5,6:1 sur la carte, libellé blanc 6,3:1).
+    static let accentNS         = dynNS(0x8A5316, 0xE8A257)
     static let accent           = Color(nsColor: accentNS)
-    static let accentAction     = dyn(0x0369A1, 0x0A84FF)
-    static let onAccentAction   = dyn(0xFFFFFF, 0xFFFFFF)
+    static let accentAction     = dyn(0x8A5316, 0xE8A257)
+    static let onAccentAction   = dyn(0xFFFFFF, 0x1C1408)
     static let accentSoft       = dyn(0xE1D6BD, 0x33261E)
 
     // Carte Ultra HD pastel sans contour avec fort contraste
@@ -156,7 +156,7 @@ struct FlatMatButtonStyle: ButtonStyle {
         switch kind {
         case .normal, .subtle: return SandFlatTheme.textPrimary
         case .primary: return SandFlatTheme.onAccentAction
-        case .snap: return .white
+        case .snap: return SandFlatTheme.onAccentAction
         case .uhd: return SandFlatTheme.uhdOnAccent
         }
     }

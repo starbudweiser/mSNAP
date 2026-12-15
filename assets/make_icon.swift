@@ -14,9 +14,10 @@ let ctx = CGContext(
     bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
 )!
 
-let slate = rgb(0x1F2026)
-let orange = rgb(0xF08A52)
-let sand = rgb(0xF4F1EC)
+// Fond ambre commun aux outils mTRIM, mSOUND, mSLICE et mSNAP ; symboles encre (contraste 8,4:1).
+let slate = rgb(0xE8A257)
+let orange = rgb(0x1C1408)
+let sand = rgb(0x1C1408)
 
 // Squircle 824x824 centré (identique à mSLICE / mETAS / mTAPES)
 let tile = CGRect(x: 100, y: 100, width: 824, height: 824)

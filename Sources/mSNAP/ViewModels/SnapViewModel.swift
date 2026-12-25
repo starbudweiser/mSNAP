@@ -111,7 +111,7 @@ final class SnapViewModel {
 
     var estimatedBatchCount: Int {
         guard outTime > inTime else { return 1 }
-        return max(1, Int(((outTime - inTime) / max(0.05, batchIntervalSeconds)).rounded()) + 1)
+        return max(1, Int(((outTime - inTime + 0.0001) / max(0.05, batchIntervalSeconds)).rounded(.down)) + 1)
     }
 
     var isCoreMLReady: Bool {

@@ -137,6 +137,55 @@ final class SnapTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: gifURL.path))
     }
 
+    func testBatchNeverOverwritesAndGifPlaysOnceWithoutLoop() async throws {
+        let tmp = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: tmp, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: tmp) }
+        let videoURL = tmp.appendingPathComponent("sample.mp4")
+        try await createSampleMP4(at: videoURL, width: 160, height: 120, frameCount: 12, fps: 12)
+        let asset = AVURLAsset(url: videoURL)
+
+        func batch() async throws -> [CapturedFrame] {
+            try await ExportService.exportBatch(
+                asset: asset, baseName: "s", inTime: 0, outTime: 0.5, intervalSeconds: 0.25, folderURL: tmp,
+                format: .png, quality: 1, transform: VideoTransform(), uhdEnabled: false, uhdScale: .uhd2x,
+                metadata: nil, includeDateExif: false, includeGPS: false, progress: { _ in })
+        }
+        let first = try await batch(), second = try await batch()
+        XCTAssertTrue(Set(first.map(\.fileURL)).isDisjoint(with: second.map(\.fileURL)))
+        XCTAssertEqual(second.first?.fileURL.lastPathComponent, "s_batch_0004.png")
+
+        for loop in [true, false] {
+            let gif = tmp.appendingPathComponent("loop-\(loop).gif")
+            try await ExportService.exportGIF(asset: asset, inTime: 0, outTime: 0.5, fps: 6, loopForever: loop,
+                                              transform: VideoTransform(), to: gif, progress: { _ in })
+            let data = try Data(contentsOf: gif)
+            XCTAssertEqual(data.range(of: Data("NETSCAPE2.0".utf8)) != nil, loop)
+        }
+    }
+
+    func testNoInventedDateWhenVideoHasNone() throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).jpg")
+        defer { try? FileManager.default.removeItem(at: url) }
+        try ExportService.writeImage(makeTestImage(width: 64, height: 48), to: url, format: .jpeg, quality: 0.9,
+                                     metadata: FrameMetadata(), offsetSeconds: 1, includeDateExif: true, includeGPS: true)
+        let src = try XCTUnwrap(CGImageSourceCreateWithURL(url as CFURL, nil))
+        let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any]
+        let exif = props?[kCGImagePropertyExifDictionary] as? [CFString: Any]
+        XCTAssertNil(exif?[kCGImagePropertyExifDateTimeOriginal])
+    }
+
+    @MainActor
+    func testRotatedPictureFitsTheStage() {
+        var xform = VideoTransform()
+        let stage = CGSize(width: 800, height: 600)
+        XCTAssertEqual(PlayerStageView.fittedSize(width: 1920, height: 1080, transform: xform, in: stage), CGSize(width: 800, height: 450))
+        xform.rotateRight()
+        let turned = PlayerStageView.fittedSize(width: 1920, height: 1080, transform: xform, in: stage)
+        XCTAssertEqual(turned.width, 337.5, accuracy: 0.01)
+        XCTAssertEqual(turned.height, 600, accuracy: 0.01)
+    }
+
     private func makeTestImage(width: Int, height: Int) -> CGImage {
         let cs = CGColorSpace(name: CGColorSpace.sRGB)!
         let ctx = CGContext(

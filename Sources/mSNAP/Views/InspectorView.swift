@@ -324,10 +324,10 @@ struct InspectorView: View {
             .toggleStyle(FlatMatSwitchStyle())
 
             VStack(spacing: 5) {
-                kvRow(l10n.t("meta.date"), value: vm.metadata.exifDateString(atOffsetSeconds: vm.currentTime))
+                kvRow(l10n.t("meta.date"), value: vm.metadata.baseCreationDate == nil ? l10n.t("meta.none") : vm.metadata.exifDateString(atOffsetSeconds: vm.currentTime))
                 kvRow(l10n.t("meta.lat"), value: vm.metadata.formattedLatitude ?? l10n.t("meta.none"))
                 kvRow(l10n.t("meta.lon"), value: vm.metadata.formattedLongitude ?? l10n.t("meta.none"))
-                kvRow(l10n.t("meta.iptc"), value: vm.metadata.iptcDateString(atOffsetSeconds: vm.currentTime))
+                kvRow(l10n.t("meta.iptc"), value: vm.metadata.baseCreationDate == nil ? l10n.t("meta.none") : vm.metadata.iptcDateString(atOffsetSeconds: vm.currentTime))
             }
         }
     }

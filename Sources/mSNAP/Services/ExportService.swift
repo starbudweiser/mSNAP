@@ -44,7 +44,8 @@ enum ExportService {
         }
 
         if let metadata {
-            if includeDateExif {
+            // Vidéo sans date (lien HTTP, par exemple) : aucune date n'est inventée.
+            if includeDateExif, metadata.baseCreationDate != nil {
                 let exifDate = metadata.exifDateString(atOffsetSeconds: offsetSeconds)
                 let iptcDate = metadata.iptcDateString(atOffsetSeconds: offsetSeconds)
                 props[kCGImagePropertyExifDictionary] = [
@@ -113,13 +114,19 @@ enum ExportService {
         guard !timestamps.isEmpty else { throw ExportError.invalidRange }
 
         var exported: [CapturedFrame] = []
+        var number = 0
         for (idx, t) in timestamps.enumerated() {
             try Task.checkCancellation()
             let raw = try await VideoEngine.captureFrame(from: asset, at: t, transform: transform)
             let finalImg = uhdEnabled ? UltraHDEnhancer.shared.enhance(raw, scale: uhdScale) : raw
 
-            let fileName = String(format: "%@_batch_%04d.%@", baseName, idx + 1, format.fileExtension)
-            let destURL = folderURL.appendingPathComponent(fileName)
+            // Numéro libre suivant : un lot précédent dans le même dossier n'est jamais écrasé.
+            var destURL: URL
+            repeat {
+                number += 1
+                let fileName = String(format: "%@_batch_%04d.%@", baseName, number, format.fileExtension)
+                destURL = folderURL.appendingPathComponent(fileName)
+            } while FileManager.default.fileExists(atPath: destURL.path)
             try writeImage(
                 finalImg,
                 to: destURL,
@@ -170,12 +177,15 @@ enum ExportService {
             throw ExportError.destinationFailed
         }
 
-        let gifProps: [CFString: Any] = [
-            kCGImagePropertyGIFDictionary: [
-                kCGImagePropertyGIFLoopCount: loopForever ? 0 : 1
+        // Sans extension de boucle, le GIF se joue une seule fois (un compteur à 1 le ferait jouer deux fois).
+        if loopForever {
+            let gifProps: [CFString: Any] = [
+                kCGImagePropertyGIFDictionary: [
+                    kCGImagePropertyGIFLoopCount: 0
+                ]
             ]
-        ]
-        CGImageDestinationSetProperties(dest, gifProps as CFDictionary)
+            CGImageDestinationSetProperties(dest, gifProps as CFDictionary)
+        }
 
         let frameProps: [CFString: Any] = [
             kCGImagePropertyGIFDictionary: [

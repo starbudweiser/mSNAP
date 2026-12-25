@@ -17,8 +17,13 @@ struct PlayerStageView: View {
 
             if let player = vm.player, let video = vm.activeVideo {
                 GeometryReader { geo in
+                    // Cadre réellement occupé par l'image : l'aperçu, la grille et le curseur Avant/Après s'y alignent.
+                    let shown = Self.fittedSize(width: video.width, height: video.height, transform: vm.transform, in: geo.size)
+                    let turned = vm.transform.degrees % 180 != 0
                     ZStack {
                         VideoPlayerSurface(player: player)
+                            // Au quart de tour, la couche est posée « couchée » pour tenir entière après rotation.
+                            .frame(width: turned ? shown.height : shown.width, height: turned ? shown.width : shown.height)
                             .rotationEffect(.degrees(Double(vm.transform.degrees)))
                             .scaleEffect(
                                 x: vm.transform.flipHorizontal ? -1 : 1,
@@ -29,15 +34,17 @@ struct PlayerStageView: View {
                             Image(nsImage: preview)
                                 .resizable()
                                 .aspectRatio(contentMode: .fit)
-                                .frame(width: geo.size.width, height: geo.size.height)
+                                .frame(width: shown.width, height: shown.height)
                         }
 
                         if vm.showGrid {
                             RuleOfThirdsGrid()
+                                .frame(width: shown.width, height: shown.height)
                         }
 
                         if vm.uhdEnabled && vm.uhdSplitEnabled && !vm.isPlaying {
-                            UHDSplitOverlay(ratio: $vm.uhdSplitRatio, width: geo.size.width)
+                            UHDSplitOverlay(ratio: $vm.uhdSplitRatio, width: shown.width)
+                                .frame(width: shown.width, height: shown.height)
                         }
                     }
                     .frame(width: geo.size.width, height: geo.size.height)
@@ -58,11 +65,13 @@ struct PlayerStageView: View {
                                 .background(SandFlatTheme.uhdAccent, in: RoundedRectangle(cornerRadius: SandFlatTheme.cornerRadius, style: .continuous))
                             Spacer()
                         }
-                        let outW = vm.uhdEnabled ? video.width * vm.uhdScale.rawValue : video.width
-                        let outH = vm.uhdEnabled ? video.height * vm.uhdScale.rawValue : video.height
+                        let turned = vm.transform.degrees % 180 != 0
+                        let factor = vm.uhdEnabled ? vm.uhdScale.rawValue : 1
+                        let outW = (turned ? video.height : video.width) * factor
+                        let outH = (turned ? video.width : video.height) * factor
                         let dimText = vm.uhdEnabled
                             ? "\(video.width)×\(video.height) → \(outW)×\(outH)"
-                            : video.resolutionLabel
+                            : "\(outW)×\(outH)"
                         overlayPill(text: dimText, accent: vm.uhdEnabled)
                     }
                     Spacer()
@@ -85,6 +94,15 @@ struct PlayerStageView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    /// Taille de l'image affichée, rotation comprise, ajustée dans la scène.
+    static func fittedSize(width: Int, height: Int, transform: VideoTransform, in stage: CGSize) -> CGSize {
+        let turned = transform.degrees % 180 != 0
+        let w = CGFloat(max(1, turned ? height : width))
+        let h = CGFloat(max(1, turned ? width : height))
+        let ratio = min(stage.width / w, stage.height / h)
+        return CGSize(width: w * ratio, height: h * ratio)
     }
 
     private var emptyState: some View {

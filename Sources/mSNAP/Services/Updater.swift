@@ -77,7 +77,7 @@ final class Updater {
         let last = UserDefaults.standard.object(forKey: "updateLastCheck") as? Date ?? .distantPast
         if case .available = state {
             installIfIdle()
-        } else if autoUpdate, state != .checking, state != .downloading, Date().timeIntervalSince(last) > Self.interval {
+        } else if state != .checking, state != .downloading, Date().timeIntervalSince(last) > Self.interval {
             Task { await check(); installIfIdle() }
         }
     }

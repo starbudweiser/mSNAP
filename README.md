@@ -15,7 +15,7 @@ In the app: mSNAP menu, "About mSNAP".
 
 - Open videos from the Finder (drag and drop works), from your Photos library or from an HTTP link
 - Step frame by frame or second by second
-- Save a frame as PNG, JPEG, HEIF or TIFF, with its EXIF date, IPTC date and GPS position when the video has them
+- Save a frame as PNG, JPEG, HEIF or TIFF, with EXIF and IPTC dates (the video's, or else the file's creation date) and the GPS position when the video has one
 - Upscale 2× or 4× with CoreML on the Apple Neural Engine and GPU, or sharpen at the original size. There is no denoising pass, so skin and hair keep their texture
 - Compare before and after with a draggable divider
 - Rotate and flip without re-encoding the video
@@ -24,6 +24,7 @@ In the app: mSNAP menu, "About mSNAP".
 - Three layouts, light sand and dark themes
 - English, French, Italian and Spanish
 - Daily update check from GitHub releases, with signature verification and an option to install automatically
+- [User guide](docs/USER_GUIDE_EN.md) ([français](docs/GUIDE_UTILISATEUR.md), [PDF](docs/mSNAP-guide-FR-EN.pdf))
 
 ## Install
 
@@ -43,7 +44,8 @@ swift test
 ## En français
 
 mSNAP extrait des images fixes d'une vidéo sur macOS. Vous vous placez sur l'image voulue, à la frame près, puis vous
-l'enregistrez en PNG, JPEG, HEIF ou TIFF avec sa date et sa position GPS quand la vidéo les contient. Un modèle d'IA
+l'enregistrez en PNG, JPEG, HEIF ou TIFF avec la date de la vidéo (à défaut, celle du fichier) et sa position GPS quand
+elle la contient. Un modèle d'IA
 qui tourne sur votre Mac peut l'agrandir en 2× ou 4× sans lisser les peaux. L'appli sait aussi extraire une série
 d'images entre deux repères et en faire un GIF animé ou un MP4 en boucle. Elle fait partie du **DESKTOP MAC TOOLKIT**.
 
